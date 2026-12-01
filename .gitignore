@@ -1,0 +1,34 @@
+# Thư viện cài đặt: cài lại theo SKILL.md của từng skill
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+*.dll
+*.exe
+*.pyd
+*.dylib
+
+# Skill là kho Git riêng của bên thứ ba: cài lại từ
+# https://github.com/phandonggiang/tao-video-giai-thich
+tao-video-giai-thich/
+
+# File đóng gói, video, âm thanh lớn
+_DONG-GOI/zip/
+*.zip
+*.mov
+*.mkv
+*.wav
+
+# Đầu ra, file tạm
+out/
+output/
+renders/
+_tmp/
+*.tmp
+
+# Bí mật
+.env
+*.env
+*.pem
+*.key

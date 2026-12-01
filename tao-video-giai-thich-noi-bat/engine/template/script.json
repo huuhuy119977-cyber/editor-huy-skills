@@ -1,0 +1,13 @@
+{
+  "title": "Tên video",
+  "ticker": "CHỦ ĐỀ + TỪ KHÓA 1 + TỪ KHÓA 2 + ",
+  "voice": {"name": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+0Hz"},
+  "music": {"bpm": 126, "progression": "am-f-c-g"},
+  "captionMap": {"ây ai": "AI"},
+  "outroHold": 2,
+  "scenes": [
+    {"id": "hook", "voiceText": "Một câu mở đầu thật hấp dẫn, nói thẳng lợi ích."},
+    {"id": "point1", "voiceText": "Ý chính thứ nhất, ngắn gọn dễ nhớ."},
+    {"id": "outro", "voiceText": "Theo dõi Editor Huy để xem thêm video mới."}
+  ]
+}

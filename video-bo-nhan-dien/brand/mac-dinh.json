@@ -1,0 +1,29 @@
+{
+  "name": "EDITOR HUY",
+  "short": "EH",
+  "tagline": "Khẩu hiệu của bạn",
+  "cta": "Theo dõi để xem thêm video mới",
+  "colors": {
+    "primary": "#FF7A00",
+    "accent": "#FFD400",
+    "dark": "#141414",
+    "light": "#FFFFFF"
+  },
+  "fonts": {
+    "bold": "edit-video-cao-cap/fonts/Inter-Black.ttf",
+    "regular": "edit-video-cao-cap/fonts/Inter-SemiBold.ttf",
+    "serif": "edit-video-cao-cap/fonts/PlayfairDisplay-Italic.ttf"
+  },
+  "logo": "video-bo-nhan-dien/brand/logo.png",
+  "lower_third": {
+    "color": "#FFD400"
+  },
+  "watermark": {
+    "pos": "br",
+    "opacity": 0.7,
+    "size": 0.12
+  },
+  "outro": {
+    "dur": 3.5
+  }
+}

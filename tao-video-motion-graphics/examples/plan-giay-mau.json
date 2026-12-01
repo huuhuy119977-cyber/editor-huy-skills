@@ -1,0 +1,62 @@
+{
+  "audio": "voice-giay.mp3",
+  "words": "words-giay.json",
+  "size": [1080, 1920],
+  "fps": 30,
+  "intro_label": "",
+  "chapter_pill": false,
+  "sfx": true, "sfx_volume": 0.5,
+  "scenes": [
+    { "bg": "paper", "say": "Bạn có tin", "items": [
+      { "type": "image", "src": "props/money.png", "w": 560, "rot": -4, "idle": "bob" },
+      { "type": "text", "text": "Người bình thường\nkiếm *1 triệu đô?*", "say": "một người bình thường có thể kiếm được một triệu đô không" }
+    ] },
+    { "bg": "paper", "trans": "slide", "say": "Tôi quyết định thử", "items": [
+      { "type": "text", "text": "Tôi quyết định\n*thử.*", "size": 110, "w": 1000, "say": "Tôi quyết định thử" }
+    ] },
+    { "bg": "paper", "trans": "wipe", "say": "Tôi không có gia thế", "items": [
+      { "type": "text", "text": "Tôi *không có…*", "size": "l", "say": "Tôi không có" },
+      { "type": "list", "icon": "x", "fs": 50, "w": 860, "items": [
+        { "t": "Gia thế khủng", "say": "gia thế khủng" },
+        { "t": "Hàng tỷ trong tài khoản", "say": "hàng tỷ trong tài khoản" }
+      ] }
+    ] },
+    { "bg": "paper", "trans": "tilt", "say": "Thứ tôi có chỉ là", "items": [
+      { "type": "text", "text": "Thứ tôi *có:*", "size": "l", "say": "Thứ tôi có" },
+      { "type": "row", "gap": 50, "align": "flex-end", "items": [
+        { "type": "image", "src": "props/laptop.png", "w": 470, "cap": "Laptop", "say": "laptop" },
+        { "type": "image", "src": "props/router.png", "w": 330, "cap": "Internet", "say": "internet" }
+      ] },
+      { "type": "pill", "t": "+ QUYẾT TÂM ĐỔI ĐỜI", "bg": "dark", "fs": 44, "rot": -2, "say": "quyết tâm thay đổi" }
+    ] },
+    { "bg": "paper", "trans": "zoom", "at": 12.26, "items": [
+      { "type": "image", "src": "props/books.png", "w": 620, "h": 480, "idle": "bob", "swap": [{ "src": "props/robot.png", "say": "tận dụng AI" }] },
+      { "type": "text", "text": "Học kỹ năng mới\ntận dụng *AI*", "say": "Tôi bắt đầu học kỹ năng mới tận dụng AI" }
+    ] },
+    { "bg": "paper", "trans": "slide", "say": "xây dựng thương hiệu", "items": [
+      { "type": "image", "src": "props/mic.png", "w": 300, "h": 560, "rot": 6, "idle": "sway" },
+      { "type": "text", "text": "Xây dựng\n*thương hiệu cá nhân*", "say": "xây dựng thương hiệu cá nhân" }
+    ] },
+    { "bg": "paper", "trans": "wipe", "say": "tạo ra những nguồn", "items": [
+      { "type": "text", "text": "Những *nguồn thu nhập*\nđầu tiên", "say": "tạo ra những nguồn thu nhập đầu tiên" },
+      { "type": "chart", "points": [0.05, 0.08, 0.15, 0.22, 0.4, 0.62, 0.9], "xl": "Bắt đầu", "xr": "?", "run": { "say": "những nguồn thu nhập" }, "dur": 1.8 }
+    ] },
+    { "bg": "paper", "trans": "tilt", "say": "Tôi không biết sẽ mất", "items": [
+      { "type": "image", "src": "props/hourglass.png", "w": 260, "h": 520, "idle": "sway" },
+      { "type": "text", "text": "Sẽ mất *bao lâu?*", "say": "Tôi không biết sẽ mất" },
+      { "type": "row", "gap": 28, "align": "center", "items": [
+        { "type": "pill", "t": "3 NĂM", "bg": "dark", "fs": 46, "rot": -3, "say": "3 năm" },
+        { "type": "pill", "t": "5 NĂM", "bg": "dark", "fs": 46, "rot": 2, "say": "5 năm" },
+        { "type": "pill", "t": "10 NĂM?", "bg": "yellow", "fs": 46, "rot": -2, "say": "10 năm" }
+      ] }
+    ] },
+    { "bg": "paper", "trans": "zoom", "say": "nhưng tôi sẽ ghi lại", "items": [
+      { "type": "image", "src": "props/notebook.png", "w": 640, "rot": -5, "idle": "float" },
+      { "type": "text", "text": "Ghi lại *toàn bộ\nhành trình*", "say": "nhưng tôi sẽ ghi lại toàn bộ hành trình này" }
+    ] },
+    { "bg": "paper", "trans": "slide", "say": "Follow để xem", "items": [
+      { "type": "image", "src": "props/phone.png", "w": 420, "rot": 4, "idle": "bob" },
+      { "type": "text", "text": "*Follow* để xem\ntôi có làm được không", "size": "m", "say": "Follow để xem liệu tôi có làm được không" }
+    ] }
+  ]
+}

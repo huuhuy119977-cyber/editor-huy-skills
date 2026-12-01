@@ -1,0 +1,41 @@
+CHUYEN BO 51 SKILL EDIT VIDEO SANG MAY KHAC (goi day du, chay ngay)
+======================================================================
+
+MAY CU (may nay)
+  1. Cam o cung ngoai / USB (can trong ~4 GB; USB nen dinh dang NTFS hoac exFAT, FAT32 khong chua duoc file > 4 GB).
+  2. Mo PowerShell, chay (doi E:\GOI-EDIT-VIDEO thanh o cua ban):
+       powershell -ExecutionPolicy Bypass -File "D:\EDIT VIDEO CLAUDE\SKILLS-AI\_DONG-GOI\dong-goi.ps1" -Dich "E:\GOI-EDIT-VIDEO"
+     (them -ThuNghiem de xem truoc dung luong, khong chep gi)
+  3. Ket qua: E:\GOI-EDIT-VIDEO\EDIT VIDEO CLAUDE  +  cai-may-moi.ps1  +  file huong dan nay.
+
+GUI BAN DUNG CA NHAN (xoa ten tac gia, bo thuong hieu cua minh): them -ChoBan
+       powershell -ExecutionPolicy Bypass -File "D:\EDIT VIDEO CLAUDE\SKILLS-AI\_DONG-GOI\dong-goi.ps1" -Dich "E:\GOI-EDIT-VIDEO" -ChoBan
+     Ban sao se: xoa ten tac gia/ghi cong (GIU file giay phep LICENSE/OFL va duong dan can de chay), thay moi cho thuong hieu
+     bang "EDITOR HUY", thay logo bang logo tam, bo logo that trong TU-LIEU\LOGO. May goc KHONG bi doi gi.
+
+MAY MOI (Windows 10/11)
+  1. Can co o D:. Chep thu muc "EDIT VIDEO CLAUDE" vao D:\  ->  D:\EDIT VIDEO CLAUDE
+     (BAT BUOC dung duong dan nay: moi duong dan trong skill co dinh o day.)
+  2. Cai Google Chrome (neu chua co) va Claude Code (claude.com/download), dang nhap.
+  3. Mo PowerShell, chay:
+       powershell -ExecutionPolicy Bypass -File "D:\EDIT VIDEO CLAUDE\SKILLS-AI\_DONG-GOI\cai-may-moi.ps1"
+     Script tao lien ket ~\.claude\skills, them ffmpeg/node/Python vao PATH, dat bien moi truong, roi kiem tra tung phan.
+     Ket qua cuoi phai la "0 loi". Chi muon kiem lai: them -ChiKiemTra.
+  4. (Ban gui ban) Dat thuong hieu cua minh - ten, logo, khau hieu, loi keu goi, ten kenh se hien tren video:
+       powershell -ExecutionPolicy Bypass -File "D:\EDIT VIDEO CLAUDE\SKILLS-AI\_DONG-GOI\dat-thuong-hieu.ps1" -Ten "Editor Huy Cua Ban" -Logo "D:\logo.png"
+     (khong co logo thi bo -Logo: tu tao logo chu viet tat; chay lai bat cu luc nao de doi thuong hieu)
+  5. Mo phien moi cua Claude Code trong D:\EDIT VIDEO CLAUDE, go /  -> thay 51 skill. Danh muc: D:\EDIT VIDEO CLAUDE\DANH-SACH-SKILL.md
+
+GOI MANG THEO GI
+  SKILLS-AI (51 skill, kem moi truong Python/Node), TOOLS\ffmpeg, TOOLS\node, TOOLS\Python312 (co san faster-whisper, opencv...),
+  TOOLS\skill-repos (engine explainer-studio, claude-motion, lemo-opuscar), TU-LIEU (phong, logo, nhac),
+  CACHE\huggingface (model Whisper), CACHE\ms-playwright (trinh duyet render).
+  KHONG mang: video (VIDEO-GOC, VIDEO-XUAT, VIEC-DANG-LAM), TOOLS\npm-global, TOOLS\rea, TOOLS\Python314, cache npm/pip.
+  Skill ngoai bo (SKILLS-KHAC\reverse-engineer-anything) khong mang theo; can thi chep rieng.
+
+LUU Y
+  - Giong doc Edge TTS va tim anh Wikimedia can mang Internet.
+  - Theme thuy-mac dung phong chu Han cua Windows (KaiTi/YaHei); thieu thi cai goi phong tieng Trung trong Settings > Fonts.
+  - Giay phep: skill cong dong MIT/Apache (xem NGUON.txt tung skill). Phong SF Pro (Apple) chi dung tren may cua ban/cong ty,
+    khong phat tan. Remotion (claude-motion): mien phi ca nhan/cong ty <= 3 nguoi.
+  - Goi zip tung skill cu (_DONG-GOI\zip + install.ps1) chi gom phan chu cua skill, KHONG du de chay; dung goi day du nay.

@@ -1,0 +1,134 @@
+[
+ [
+  1347.2,
+  1357.0,
+  "retake",
+  "Lặp 'tải xuống cho Windows ở đây' x5; giữ lần cuối (1357)"
+ ],
+ [
+  1364.8,
+  1406.8,
+  "retake",
+  "Lặp 'rồi mình sẽ bấm vào install / các bạn hãy đợi' x~10; giữ lần cuối (1407)"
+ ],
+ [
+  1489.0,
+  1552.9,
+  "retake",
+  "Nói lại 'sau 5-10 phút cài xong' nhiều lần; giữ lần cuối (1553)"
+ ],
+ [
+  1585.0,
+  1747.0,
+  "retake",
+  "Nói lại phần 'lưu ý: chỉ cài giao diện' ~10 lần; giữ lần cuối (1747-1777)"
+ ],
+ [
+  1833.8,
+  1845.9,
+  "retake",
+  "Nói lại 'hướng dẫn kết nối' ; giữ lần cuối (1846)"
+ ],
+ [
+  1892.0,
+  1896.0,
+  "retake",
+  "Lặp 'bấm vào phần cài đặt'"
+ ],
+ [
+  1905.0,
+  1924.0,
+  "retake",
+  "Lặp 'điền URL / remote gateway'; giữ lần cuối (1924)"
+ ],
+ [
+  1931.0,
+  1950.9,
+  "retake",
+  "Lặp 'quay trở lại cái trang' x8"
+ ],
+ [
+  1964.0,
+  1993.0,
+  "retake",
+  "3 lần giải thích copy link; giữ lần cuối (1993)"
+ ],
+ [
+  2032.0,
+  2050.0,
+  "retake",
+  "Lặp 'nhập lại tài khoản'; giữ lần cuối (2050)"
+ ],
+ [
+  2088.0,
+  2109.0,
+  "retake",
+  "Lặp 'nó hiện như thế này là đã đăng nhập'"
+ ],
+ [
+  2117.0,
+  2138.0,
+  "retake",
+  "Lặp 'gateway đã kết nối thành công'; giữ lần cuối (2138)"
+ ],
+ [
+  2405.5,
+  2431.8,
+  "retake",
+  "Lặp 'rất là tuyệt vời ha' x5"
+ ],
+ [
+  2464.0,
+  2527.9,
+  "retake",
+  "Giải thích 'ghi lại toàn bộ' 2 lần; giữ lần cuối (2528-2554)"
+ ],
+ [
+  2691.0,
+  2696.0,
+  "retake",
+  "Lặp 'Hermes Agent này nha các bạn' x4"
+ ],
+ [
+  2911.0,
+  2978.0,
+  "retake",
+  "Lặp 'rất là tuyệt vời đúng không các bạn' x5; giữ lần cuối (2978)"
+ ],
+ [
+  3090.0,
+  3224.0,
+  "retake",
+  "Lặp 'mình có một kho tài nguyên' x12 + ASR ảo giác; giữ lần cuối (3224)"
+ ],
+ [
+  3241.0,
+  3368.0,
+  "retake",
+  "Lặp 'nó tổng hợp rất nhiều skill…' x20; giữ lần cuối (3368)"
+ ],
+ [
+  3408.8,
+  3428.5,
+  "retake",
+  "Lặp 'link ở phần mô tả / miễn phí'"
+ ],
+ [
+  3449.0,
+  3658.8,
+  "retake",
+  "Lặp 'đi tới phần chi phí' x12; giữ lần cuối (3659)"
+ ],
+ [
+  3696.0,
+  3724.8,
+  "retake",
+  "Lặp 'việc thay đổi model' x8; giữ lần cuối (3725)"
+ ],
+ [
+  3951.0,
+  3973.0,
+  "retake",
+  "Lặp 'trường hợp lỗi không sửa được'; giữ lần cuối (3973)"
+ ]
+]

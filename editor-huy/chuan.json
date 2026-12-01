@@ -1,0 +1,64 @@
+{
+  "_ghi_chu": "Chuẩn edit theo phong cách. Số đếm tính trên 60 giây video, tự quy đổi theo độ dài thật. Sửa số ở đây để đổi gu; kiem_mat_do.py đọc file này. 18/11/2026 anh góp ý: zoom in/out quá nhiều rối mắt, zoom vào người nói làm mất sản phẩm, chữ/hiệu ứng trôi nhanh -> hạ zoom còn vài lần đẩy máy rất chậm, rất nhẹ; cấm giật zoom (punch); hiệu ứng giữ >= 3s; dòng hiện dần giữ >= 2s.",
+  "_chung": {
+    "punch_toi_da": 0,
+    "zoom_da_dang": false,
+    "hieu_ung_toi_thieu_s": 3.0,
+    "dong_hien_dan_giu_s": 2.0
+  },
+  "nhanh-giat": {
+    "mo_ta": "Nhịp nhanh kiểu TikTok nhưng máy đứng yên: nhịp đến từ cắt, bảng chữ, trám, hiệu ứng; zoom rất ít và nhẹ",
+    "zoom_moi_60s": [3, 6],
+    "zoom_max": [1.05, 1.12],
+    "nhan_manh_moi_60s": [2, 5],
+    "tram_phan_tram": [25, 45],
+    "khoang_trong_toi_da_s": 8.0,
+    "su_kien_3s_dau": 1,
+    "kieu_chu_toi_thieu": 2,
+    "ti_le_kieu_chu_lon_nhat": 0.7
+  },
+  "sang-tap-chi": {
+    "mo_ta": "Sang, chậm, kiểu tạp chí: đẩy máy rất chậm, chữ ít, trám toàn khung",
+    "zoom_moi_60s": [2, 4],
+    "zoom_max": [1.04, 1.10],
+    "nhan_manh_moi_60s": [1, 3],
+    "tram_phan_tram": [20, 40],
+    "khoang_trong_toi_da_s": 8.0,
+    "su_kien_3s_dau": 1,
+    "kieu_chu_toi_thieu": 2,
+    "ti_le_kieu_chu_lon_nhat": 0.75
+  },
+  "doi-thuong": {
+    "mo_ta": "Đời thường, gần gũi: ít hiệu ứng, máy gần như đứng yên, trám ảnh thẻ",
+    "zoom_moi_60s": [2, 5],
+    "zoom_max": [1.04, 1.10],
+    "nhan_manh_moi_60s": [1, 3],
+    "tram_phan_tram": [15, 35],
+    "khoang_trong_toi_da_s": 8.0,
+    "su_kien_3s_dau": 1,
+    "kieu_chu_toi_thieu": 2,
+    "ti_le_kieu_chu_lon_nhat": 0.75
+  },
+  "ke-chuyen": {
+    "mo_ta": "Kể chuyện: đẩy máy chậm ở đoạn dồn cảm xúc, đóng băng + thẻ câu chốt ở cú twist, trám nhiều để dẫn hình",
+    "zoom_moi_60s": [2, 5],
+    "zoom_max": [1.05, 1.12],
+    "nhan_manh_moi_60s": [1, 4],
+    "tram_phan_tram": [30, 50],
+    "khoang_trong_toi_da_s": 8.0,
+    "su_kien_3s_dau": 1,
+    "kieu_chu_toi_thieu": 2,
+    "ti_le_kieu_chu_lon_nhat": 0.7
+  },
+  "quang-cao-ugc": {
+    "mo_ta": "Quảng cáo UGC: ưu đãi ngay đầu, sản phẩm luôn trong khung, máy gần như đứng yên, CTA rõ",
+    "zoom_moi_60s": [2, 4],
+    "zoom_max": [1.04, 1.08],
+    "nhan_manh_moi_60s": [1, 4],
+    "tram_phan_tram": [25, 45],
+    "khoang_trong_toi_da_s": 8.0,
+    "su_kien_3s_dau": 1,
+    "kieu_chu_toi_thieu": 3,
+    "ti_le_kieu_chu_lon_nhat": 0.6
+  }
+}
