@@ -67,6 +67,38 @@ def mark_keywords(words, keywords):
                     w["hl"] = True
 
 
+# Từ ghép tiếng Việt không được ngắt dòng ở giữa (02/12/2026: video 2 HTOP bị "SẢN | PHẨM", "CHIẾT | KHẤU", "HỢP | TÁC").
+# Thêm vào đây khi gặp; các cụm trong "keywords" của panels.json cũng được giữ liền (xem set_compounds).
+COMPOUNDS = {tuple(x.split()) for x in """sản phẩm|chiết khấu|hợp tác|đại lý|phân phối|nhà phân phối|doanh số|hệ sinh thái|truyền thông|hình ảnh|quy định
+|giấy tờ|hóa đơn|hoá đơn|chính sách|bảng giá|lợi nhuận|quay vòng|nguồn vốn|khách hàng|kinh doanh|toàn quốc|thông tin|đối tác|tư liệu
+|chính ngạch|làm đẹp|bài bản|cuối năm|tối đa|hấp dẫn|quyền lợi|cộng tác viên|bán hàng|quy trình|hỗ trợ|liên hệ|biên độ|dầu gội|bùn khoáng
+|ngũ cốc|cơm cháy|có thể|tất cả|đi đường|xuất hóa đơn|táo đỏ|thời trang|bộ sưu tập|người nổi tiếng|tin dùng|mở rộng|chính thức|cực kỳ|bứt phá|thiết thực|hộ kinh doanh""".replace("\n", "").split("|") if x.strip()}
+
+
+COMPOUNDS = {tuple(norm(w) for w in c) for c in COMPOUNDS}
+
+
+def set_compounds(keywords):
+    for k in keywords or []:
+        t = tuple(norm(x) for x in k.split())
+        if len(t) >= 2:
+            COMPOUNDS.add(t)
+
+
+def _breaks_compound(cur, nxt_words):
+    """True nếu ngắt giữa cur[-1] và từ kế tiếp sẽ cắt đôi một từ ghép."""
+    if not nxt_words:
+        return False
+    tail = [norm(x["t"]) for x in cur[-3:]]
+    head = [norm(x["t"]) for x in nxt_words[:3]]
+    for c in COMPOUNDS:
+        n = len(c)
+        for k in range(1, n):            # k chữ đầu của từ ghép nằm cuối dòng này
+            if k <= len(tail) and n - k <= len(head) and tuple(tail[-k:]) == c[:k] and tuple(head[:n - k]) == c[k:]:
+                return True
+    return False
+
+
 def group_lines(words):
     lines, cur = [], []
     for i, w in enumerate(words):
@@ -76,7 +108,18 @@ def group_lines(words):
         end_punct = w["t"][-1] in ",.?!:;…"
         gap = (nxt["s"] - w["e"]) if nxt else 9
         full = len(cur) >= CFG["sub_max_words"] or (nxt and chars + 1 + len(nxt["t"]) > CFG["sub_max_chars"])
-        if not nxt or full or (len(cur) >= 2 and (end_punct or gap > 0.35)):
+        # câu mới (phiên âm thiếu dấu chấm): từ kế tiếp viết hoa chữ đầu, chữ sau thường (Với, Tất, Liên…); bỏ qua HTOP, KOL
+        new_sent = bool(nxt) and ((len(nxt["t"]) > 1 and nxt["t"][0].isupper() and nxt["t"][1:].islower())
+                                  or nxt["t"] in ("Ở", "À", "Ừ", "Ồ", "Ờ", "Ơ"))
+        if not nxt or full or (len(cur) >= 2 and (end_punct or gap > 0.35 or new_sent)):
+            if nxt and not end_punct and gap <= 0.35 and _breaks_compound(cur, words[i + 1:]):
+                # lùi điểm ngắt về trước từ ghép (đẩy phần đầu từ ghép xuống dòng sau), nếu dòng còn ≥2 chữ
+                k = 1
+                while k < len(cur) - 1 and _breaks_compound(cur[:-k], cur[-k:] + words[i + 1:]):
+                    k += 1
+                if len(cur) - k >= 2 and not _breaks_compound(cur[:-k], cur[-k:] + words[i + 1:]):
+                    lines.append(cur[:-k]); cur = cur[-k:]
+                    continue
             lines.append(cur); cur = []
     out = []
     for i, ln in enumerate(lines):
@@ -294,6 +337,7 @@ def main():
                 CFG[k] = float(pj["style"][k])
     keys = [k for k in a.keywords.split(",") if k.strip()] + (pj.get("keywords", []) if isinstance(pj, dict) else [])
     mark_keywords(words, keys)
+    set_compounds(keys)
     rc = check(words, panels or [])
     if a.c == "render":
         render(a, words, panels or [])
