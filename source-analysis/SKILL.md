@@ -15,9 +15,9 @@ Người dùng nói tiếng Việt, xưng "anh"; em xưng "em". Skill 01 của h
 
 ## Bước 1. Chạy phân tích máy (chạy nền, lâu)
 ```powershell
-& "D:\EDIT VIDEO CLAUDE\TOOLS\Python312\python.exe" -I "D:\EDIT VIDEO CLAUDE\SKILLS-AI\source-analysis\scripts\phan_tich_source.py" "<thư mục source>" --out "<dự án>\brief\analysis" --sua "Hattop=HTOP;tếp=tệp"
+& "D:\EDIT VIDEO CLAUDE\TOOLS\Python312\python.exe" -I "D:\EDIT VIDEO CLAUDE\SKILLS-AI\source-analysis\scripts\phan_tich_source.py" "<thư mục source>" --out "<dự án>\brief\analysis" --sua "<chuỗi sửa phiên âm của thương hiệu>"
 ```
-- `--sua`: tên riêng whisper hay nghe sai (lấy theo hồ sơ thương hiệu; HTOP: `Hattop=HTOP;tếp=tệp;giang Việt Nam=ZANG0`).
+- `--sua`: tên riêng whisper hay nghe sai. Lấy chuỗi đầy đủ ở mục "Sửa phiên âm" trong `uu-dai-va-cau-chu.md` của thương hiệu (HTOP: `Hattop=HTOP;tếp=tệp;giang Việt Nam=ZANG0;vô đỉnh vị=Vua Định Vị;vô định vị=Vua Định Vị`). Gặp tên mới nghe sai, anh xác nhận xong thì thêm vào mục đó.
 - `--model small` nếu cần nhanh (mặc định `turbo` = large-v3-turbo, chính xác hơn, CPU ~1–2 phút cho 1 phút lời).
 - Chạy lại: file không đổi thì **dùng kết quả cũ** và giữ các trường đã gắn tay; thêm `--force` để phân tích lại từ đầu.
 

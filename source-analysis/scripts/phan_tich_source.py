@@ -48,6 +48,9 @@ def run(cmd):
     return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 
+PARTIAL = (".crdownload", ".part", ".partial", ".download", ".tmp", ".opdownload")
+
+
 def list_files(paths):
     out = []
     for p in paths:
@@ -58,7 +61,13 @@ def list_files(paths):
                     out.append(os.path.join(root, f))
         elif os.path.isfile(p):
             out.append(p)
-    return sorted(set(out), key=lambda x: x.lower())
+    keep = []
+    for f in sorted(set(out), key=lambda x: x.lower()):
+        if f.lower().endswith(PARTIAL) or os.path.basename(f).startswith("~$"):
+            print(f"Bỏ qua file đang tải dở / file tạm: {os.path.basename(f)} (tải xong thì chạy lại)")
+            continue
+        keep.append(f)
+    return keep
 
 
 def silences(path, noise="-35dB", dmin=0.7):
@@ -203,6 +212,20 @@ def analyse(args):
                 a_, b_ = os.path.join(out, d, prev["id"] + e), os.path.join(out, d, fid + e)
                 if prev["id"] != fid and os.path.exists(a_) and not os.path.exists(b_):
                     os.replace(a_, b_)
+            # áp --sua lên kết quả cũ (anh xác nhận tên riêng mới: không cần phiên âm lại)
+            if fixes:
+                for x in sc:
+                    x["text"] = apply_fix(x.get("text", ""), fixes)
+                tp = os.path.join(out, "transcript", fid + ".txt")
+                if os.path.exists(tp):
+                    t_ = apply_fix(open(tp, encoding="utf-8").read(), fixes)
+                    open(tp, "w", encoding="utf-8").write(t_)
+                wp = os.path.join(out, "words", fid + ".json")
+                if os.path.exists(wp):
+                    ws_ = json.load(open(wp, encoding="utf-8"))
+                    for w in ws_:
+                        w["text"] = apply_fix(w["text"], fixes)
+                    json.dump(ws_, open(wp, "w", encoding="utf-8"), ensure_ascii=False)
         else:
             print(f"{fid} phân tích: {os.path.basename(f)}", flush=True)
             if ext in VIDEO:
